@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenline Landscaping Co. — Sample Template</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#1F3D2B; --bg2:#294B36; --panel:#F1EAD9; --ink:#1F3D2B;
+  --accent:#B5652A; --accent2:#8C4C1F; --line:#D8CCAE; --radius:4px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'Karla',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;} ul{list-style:none;} img{max-width:100%;display:block;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+h1,h2,h3{font-family:'Bitter',sans-serif;font-weight:600; letter-spacing:0;line-height:1.05;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+.label{font-size:0.75rem;letter-spacing:0.14em;color:var(--accent);font-weight:600;}
+.nav{position:sticky;top:0;z-index:50;background:rgba(31,61,43,0.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+.brand{font-family:'Bitter',sans-serif;font-size:1.3rem;font-weight:600;}
+.nav-links{display:flex;gap:28px;font-size:0.95rem;}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{background:var(--accent);color:#F1EAD9;padding:9px 18px;border-radius:var(--radius);font-weight:600;font-size:0.9rem;}
+.nav-phone{display:none;}
+@media(min-width:720px){.nav-phone{display:inline;}}
+.hero{position:relative;padding:96px 24px 88px;overflow:hidden;background:linear-gradient(160deg, #1F3D2B 0%, #294B36 100%);color:#F1EAD9;}
+.hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:2;}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.1rem);max-width:14ch;margin:18px 0 22px;}
+.hero p{font-size:1.1rem;max-width:46ch;color:#5B6E5F;margin-bottom:32px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:#F1EAD9;padding:14px 26px;border-radius:var(--radius);font-weight:700;font-size:1rem;border:none;cursor:pointer;}
+.btn-secondary{border:1px solid var(--line);padding:14px 26px;border-radius:var(--radius);font-weight:600;font-size:1rem;color:var(--ink);}
+.trust-row{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap;font-size:0.85rem;color:#5B6E5F;}
+.divider{height:14px;background:repeating-linear-gradient(90deg, #294B36 0 40px, #1F3D2B 40px 80px);}
+.section{padding:80px 24px;}
+.section-head{max-width:56ch;margin-bottom:48px;}
+.section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:10px;}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.price-card{background:var(--panel);padding:28px;}
+.price-card .amt{font-family:'Bitter',sans-serif;font-size:2rem;color:var(--accent);margin:10px 0 6px;}
+.price-card p{font-size:0.92rem;color:#5B6E5F;}
+.about{background:var(--panel);}
+.about-grid{display:grid;grid-template-columns:1fr;gap:36px;}
+@media(min-width:800px){.about-grid{grid-template-columns:1.1fr 0.9fr;align-items:center;}}
+.about-photo{aspect-ratio:4/3;background:#E4DAC0;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#5B6E5F;font-size:0.85rem;border:1px dashed var(--line);}
+.about h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin-bottom:16px;}
+.about p{color:#5B6E5F;max-width:52ch;margin-bottom:14px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:640px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+.gallery-item{aspect-ratio:1;background:#E4DAC0;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#5B6E5F;font-size:0.78rem;border:1px dashed var(--line);}
+.testimonials{background:var(--panel);}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.t-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);}
+.t-card p{font-size:1rem;margin-bottom:16px;}
+.t-name{font-size:0.85rem;color:var(--accent);font-weight:600;}
+.book{text-align:center;}
+.book h2{font-size:clamp(2rem,4vw,2.8rem);margin:14px 0 18px;}
+.book p{color:#5B6E5F;max-width:48ch;margin:0 auto 30px;}
+.book-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+footer{border-top:1px solid var(--line);padding:44px 24px;}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;font-size:0.88rem;color:#5B6E5F;}
+.footer-brand{font-family:'Bitter',sans-serif;color:var(--ink);font-size:1.05rem;}
+.back-bar{background:#162A1D;padding:12px 24px;text-align:center;font-size:0.85rem;color:#C9BFA2;border-bottom:1px solid var(--line);}
+.back-bar a{color:#E8A97A;font-weight:600;}
+</style>
+</head>
+<body>
+<div>
+
+<div class="back-bar"><a href="index.html">← Back to Sharp Response</a> &nbsp;·&nbsp; Sample template, not a real business</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="brand">Greenline Landscaping Co.</span>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <span class="nav-phone">(940) 555-0176</span>
+    </div>
+    <a href="#book" class="nav-cta">Get a Free Quote</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="label">Locally owned · Denton, TX</span>
+    <h1>A yard your neighbors notice.</h1>
+    <p>Greenline Landscaping Co. handles mowing, beds, and full yard renovations with the same crew, season after season.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn-primary">Get a Free Quote</a>
+      <a href="tel:9405550176" class="btn-secondary">Call (940) 555-0176</a>
+    </div>
+    <div class="trust-row">
+      <span>Licensed &amp; insured</span><span>Same crew every visit</span><span>Free seasonal quotes</span>
+    </div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Services</span>
+      <h2>Lawn &amp; landscape care</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card"><div>Weekly Mowing</div><div class="amt">$45/visit</div><p>Mow, edge, and blow, on a set schedule.</p></div><div class="price-card"><div>Seasonal Cleanup</div><div class="amt">$150+</div><p>Leaf removal, bed cleanup, and mulching.</p></div><div class="price-card"><div>Landscape Design</div><div class="amt">Custom</div><p>New beds, borders, and plant selection.</p></div><div class="price-card"><div>Irrigation Check</div><div class="amt">$75</div><p>Full sprinkler inspection and adjustment.</p></div><div class="price-card"><div>Mulch Install</div><div class="amt">$85/yard</div><p>Delivered and spread, includes bed edging.</p></div><div class="price-card"><div>Tree &amp; Shrub Trim</div><div class="amt">$95+</div><p>Shaping and health trims for existing plantings.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="label">About Greenline</span>
+      <h2>The same crew, every time.</h2>
+      <p>Greenline has kept Denton yards looking sharp for over a decade. You get the same crew on every visit, not whoever's available.</p>
+      <p>We treat every yard, from a small front lawn to a full acreage property, with the same attention to detail.</p>
+    </div>
+    <div class="about-photo">Owner / team photo</div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Recent work</span>
+      <h2>Recent yards</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">Photo 1</div>
+      <div class="gallery-item">Photo 2</div>
+      <div class="gallery-item">Photo 3</div>
+      <div class="gallery-item">Photo 4</div>
+      <div class="gallery-item">Photo 5</div>
+      <div class="gallery-item">Photo 6</div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Reviews</span>
+      <h2>What Greenline clients say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card"><p>"Our yard went from an embarrassment to the nicest one on the block."</p><div class="t-name">Karen V.</div></div><div class="t-card"><p>"Same crew every single week, always on time, always thorough."</p><div class="t-name">Brian K.</div></div><div class="t-card"><p>"Their seasonal cleanup saved us an entire weekend of raking."</p><div class="t-name">Nadia G.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section book" id="book">
+  <div class="wrap">
+    <span class="label">Ready for a better yard?</span>
+    <h2>Get your free quote this week.</h2>
+    <p>Most quotes turned around within 48 hours, no obligation.</p>
+    <div class="book-row">
+      <a href="tel:9405550176" class="btn-primary">Call (940) 555-0176</a>
+      <a href="#" class="btn-secondary">Get a Free Quote</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Greenline Landscaping Co.</div>
+      <div>Serving Denton County, TX</div>
+    </div>
+    <div>
+      <div>(940) 555-0176</div>
+      <div>Mon–Sat, 7am–6pm</div>
+    </div>
+    <div>© 2026 Greenline Landscaping Co. — Sample template, all rights reserved.</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>

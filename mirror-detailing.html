@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mirror Mobile Detailing — Sample Template</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#1C1F24; --bg2:#252A31; --panel:#252A31; --ink:#E9EDF2;
+  --accent:#7B8CFF; --accent2:#6FE7DD; --line:#343B44; --radius:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;} ul{list-style:none;} img{max-width:100%;display:block;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600; letter-spacing:-0.01em;line-height:1.05;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+.label{font-size:0.75rem;letter-spacing:0.14em;color:var(--accent);font-weight:600;}
+.nav{position:sticky;top:0;z-index:50;background:rgba(28,31,36,0.9);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+.brand{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:600;}
+.nav-links{display:flex;gap:28px;font-size:0.95rem;}
+.nav-links a:hover{color:var(--accent);}
+.nav-cta{background:var(--accent);color:#0F1115;padding:9px 18px;border-radius:var(--radius);font-weight:600;font-size:0.9rem;}
+.nav-phone{display:none;}
+@media(min-width:720px){.nav-phone{display:inline;}}
+.hero{position:relative;padding:96px 24px 88px;overflow:hidden;background:linear-gradient(120deg, #1C1F24 0%, #232A35 45%, #1C1F24 100%);}
+.hero-inner{max-width:1120px;margin:0 auto;position:relative;z-index:2;}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.1rem);max-width:14ch;margin:18px 0 22px;}
+.hero p{font-size:1.1rem;max-width:46ch;color:#9AA3AE;margin-bottom:32px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{background:var(--accent);color:#0F1115;padding:14px 26px;border-radius:var(--radius);font-weight:700;font-size:1rem;border:none;cursor:pointer;}
+.btn-secondary{border:1px solid var(--line);padding:14px 26px;border-radius:var(--radius);font-weight:600;font-size:1rem;color:var(--ink);}
+.trust-row{display:flex;gap:26px;margin-top:44px;flex-wrap:wrap;font-size:0.85rem;color:#9AA3AE;}
+.divider{height:10px;background:linear-gradient(100deg, transparent 0%, var(--accent2) 40%, var(--accent) 55%, transparent 75%);opacity:0.5;}
+.section{padding:80px 24px;}
+.section-head{max-width:56ch;margin-bottom:48px;}
+.section-head h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:10px;}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.price-card{background:var(--panel);padding:28px;}
+.price-card .amt{font-family:'Space Grotesk',sans-serif;font-size:2rem;color:var(--accent);margin:10px 0 6px;}
+.price-card p{font-size:0.92rem;color:#9AA3AE;}
+.about{background:var(--panel);}
+.about-grid{display:grid;grid-template-columns:1fr;gap:36px;}
+@media(min-width:800px){.about-grid{grid-template-columns:1.1fr 0.9fr;align-items:center;}}
+.about-photo{aspect-ratio:4/3;background:#2C333C;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#9AA3AE;font-size:0.85rem;border:1px dashed var(--line);}
+.about h2{font-size:clamp(1.8rem,3.4vw,2.4rem);margin-bottom:16px;}
+.about p{color:#9AA3AE;max-width:52ch;margin-bottom:14px;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:640px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+.gallery-item{aspect-ratio:1;background:#2C333C;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:#9AA3AE;font-size:0.78rem;border:1px dashed var(--line);}
+.testimonials{background:var(--panel);}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.t-card{padding:26px;border:1px solid var(--line);border-radius:var(--radius);}
+.t-card p{font-size:1rem;margin-bottom:16px;}
+.t-name{font-size:0.85rem;color:var(--accent);font-weight:600;}
+.book{text-align:center;}
+.book h2{font-size:clamp(2rem,4vw,2.8rem);margin:14px 0 18px;}
+.book p{color:#9AA3AE;max-width:48ch;margin:0 auto 30px;}
+.book-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+footer{border-top:1px solid var(--line);padding:44px 24px;}
+.footer-inner{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;font-size:0.88rem;color:#9AA3AE;}
+.footer-brand{font-family:'Space Grotesk',sans-serif;color:var(--ink);font-size:1.05rem;}
+.back-bar{background:#0F1115;padding:12px 24px;text-align:center;font-size:0.85rem;color:#9AA3AE;border-bottom:1px solid var(--line);}
+.back-bar a{color:var(--accent2);font-weight:600;}
+</style>
+</head>
+<body>
+<div>
+
+<div class="back-bar"><a href="index.html">← Back to Sharp Response</a> &nbsp;·&nbsp; Sample template, not a real business</div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="brand">Mirror Mobile Detailing</span>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#reviews">Reviews</a>
+      <span class="nav-phone">(940) 555-0164</span>
+    </div>
+    <a href="#book" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="label">We come to you · Denton &amp; surrounding areas</span>
+    <h1>Showroom shine, in your driveway.</h1>
+    <p>Mirror Mobile Detailing brings a full interior and exterior detail straight to your home or office — no drop-off required.</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn-primary">Get a Quote</a>
+      <a href="tel:9405550164" class="btn-secondary">Call (940) 555-0164</a>
+    </div>
+    <div class="trust-row">
+      <span>Fully mobile, we bring water &amp; power</span><span>5.0 rated, 300+ details</span><span>Ceramic coating certified</span>
+    </div>
+  </div>
+</header>
+
+<div class="divider"></div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Packages</span>
+      <h2>Detailing packages</h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-card"><div>Express Wash</div><div class="amt">$45</div><p>Exterior hand wash, wheels, and tire shine.</p></div><div class="price-card"><div>Full Detail</div><div class="amt">$150</div><p>Complete interior + exterior, clay bar, wax.</p></div><div class="price-card"><div>Interior Deep Clean</div><div class="amt">$95</div><p>Shampoo seats and carpet, full sanitize.</p></div><div class="price-card"><div>Ceramic Coating</div><div class="amt">$450+</div><p>1-year hydrophobic protection, paint correction included.</p></div><div class="price-card"><div>Paint Correction</div><div class="amt">$220+</div><p>Swirl and scratch removal, single or multi-stage.</p></div><div class="price-card"><div>Fleet / Recurring</div><div class="amt">Custom</div><p>Monthly plans for businesses and multi-car households.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="label">About Mirror</span>
+      <h2>Detailing that comes to you.</h2>
+      <p>Mirror runs a fully mobile rig with its own water and power, so we can detail your car in your driveway, no trip to a shop needed.</p>
+      <p>Every job is done by the same two-person crew, so quality never dips between visits.</p>
+    </div>
+    <div class="about-photo">Owner / team photo</div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Recent work</span>
+      <h2>Before &amp; after</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">Photo 1</div>
+      <div class="gallery-item">Photo 2</div>
+      <div class="gallery-item">Photo 3</div>
+      <div class="gallery-item">Photo 4</div>
+      <div class="gallery-item">Photo 5</div>
+      <div class="gallery-item">Photo 6</div>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Reviews</span>
+      <h2>What Mirror clients say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card"><p>"They showed up on time and my car looked brand new. Easiest five stars I've given."</p><div class="t-name">Jordan P.</div></div><div class="t-card"><p>"Ceramic coating held up perfectly through a full Texas summer."</p><div class="t-name">Wes H.</div></div><div class="t-card"><p>"Interior smelled like a new car showroom. Booking again next month."</p><div class="t-name">Alicia N.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section book" id="book">
+  <div class="wrap">
+    <span class="label">We'll come to you</span>
+    <h2>Book your detail this week.</h2>
+    <p>Serving Denton and a 20-mile radius. Most jobs booked within 48 hours.</p>
+    <div class="book-row">
+      <a href="tel:9405550164" class="btn-primary">Call (940) 555-0164</a>
+      <a href="#" class="btn-secondary">Get a Quote</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Mirror Mobile Detailing</div>
+      <div>Mobile service — Denton, TX</div>
+    </div>
+    <div>
+      <div>(940) 555-0164</div>
+      <div>Mon–Sun, 8am–6pm</div>
+    </div>
+    <div>© 2026 Mirror Mobile Detailing — Sample template, all rights reserved.</div>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
